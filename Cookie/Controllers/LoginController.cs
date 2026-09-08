@@ -18,7 +18,7 @@ namespace Cookie.Controllers
             {
                 var option = new CookieOptions();
                 option.Expires = DateTime.Now.AddDays(10); // термін збереження кукі - 10 днів
-                Response.Cookies.Append("login", login.UserName, option); // створення кукі
+                Response.Cookies.Append("login", login.UserName!, option); // створення кукі
                 return RedirectToAction("Index", "Home");
             }
             return View(login);
